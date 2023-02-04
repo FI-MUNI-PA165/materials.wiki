@@ -1,0 +1,1 @@
+These pages are intended as study materials for students of the PA165 course at FI MUNI.
