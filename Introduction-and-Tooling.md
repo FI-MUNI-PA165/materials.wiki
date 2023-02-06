@@ -247,7 +247,7 @@ Each phase in the lifecycle can execute one or more Maven **plugin goals**, whic
 
 Build phases are then made up of **plugin goals**. Plugin goals can be bound to multiple build phases, in which case they will be called in all of those phases. Furthermore, a build phase can also have zero or more goals bound to it. If a build phase has no goals bound to it, that build phase will not execute.
 
-### So how can Maven build the project with Minimal POM?
+### So how can Maven build the project with minimal POM?
 
 There are two ways, how to assign tasks to build phases. The first, and most common way, is to set the packaging for your project via the equally named POM element `<packaging>`. Some of the valid packaging values are `jar`, `war`, `ear` and `pom`. If no packaging value has been specified, it will default to `jar`. Each packaging contains a list of goals to bind to a particular phase. So even though you don't specify any goals explicitly, just by using the default packaging, a set of plugin goals are automatically assigned to some of the build phases.
 
