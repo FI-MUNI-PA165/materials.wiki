@@ -256,3 +256,4 @@ The second way to add goals to phases is to configure some plugins in your `pom.
 ***
 Sources:
 https://maven.apache.org/
+https://www.jetbrains.com/help/idea
