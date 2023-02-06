@@ -105,7 +105,7 @@ Build tools are software tools that automate the process of building and deployi
 The most commonly used build tools for Java are Maven, Gradle and Ant. In this course, we will be using [Apache Maven](https://maven.apache.org/).
 
 ## Maven
-Maven is an open-source build tool for Java-based projects. In this course, we will be using Maven 3.8.7. You can download Maven [here](https://maven.apache.org/download.cgi) and then follow the installation instructions [here](https://maven.apache.org/install.html). 
+Maven is an open-source build tool for Java-based projects. We will be using Maven 3.8.7. You can download Maven [here](https://maven.apache.org/download.cgi) and then follow the installation instructions [here](https://maven.apache.org/install.html). 
 
 **Note**: If you are working on a school PC, Maven should be already installed. You can verify that Maven is installed correctly by running the command `mvn --version`. Be aware that the terminal in IntelliJ IDEA can use a different Maven version than the one you have installed on your computer.
 
@@ -113,17 +113,26 @@ Maven is an open-source build tool for Java-based projects. In this course, we w
 An Archetype is a template or a blueprint for creating a Maven project structure. It helps to standardize the structure of a Maven project and provides a starting point for developers to build their projects on.
 
 ### Creating a Maven project
-At the same time, Maven has a built in plugin called `archetype` (more later about plugins), which can be used for generating a new project based on an archetype (a.k.a blueprint). You can call the plugin as follows:
+At the same time, Maven has a built in plugin called `archetype` (more later about plugins), which can be used for generating a new project based on an archetype (a.k.a blueprint). You can call maven plugins in this format: `mvn [plugin:goal]`. Here's the call for the `archetype` plugin with the `generate` goal:
 ```cmd
 mvn archetype:generate
 ```
 
-This will start downloading existing archetypes from Maven's central repository. Then it shows a list of archetypes and prompts you to choose one (by it's number) from the internal catalog (default value should be for the archetype `org.apache.maven.archetypes:maven-archetype-quickstart` - an archetype which contains a sample Maven project) and the version of the archetype (defaults for latest). After selecting an archetype, it then asks you to enter values for the `groupId`, `artifactId`, `version` and the base package name. The last step is to confirm the entered values and Maven takes care of the rest and creates a project based on your input.
+This will start downloading existing archetypes from Maven's central repository. Then it shows a list of archetypes and prompts you to choose one (by it's number) from the internal catalog (default value should be for the archetype `org.apache.maven.archetypes:maven-archetype-quickstart` - an archetype which contains a sample Maven project) and the version of the archetype (defaults for latest). 
+After selecting an archetype, it then asks you to enter values for:
+- `groupId` - unique identifier of the organization or group, usually the reverse domain name (e.g. cz.muni.fi.pa165)
+- `artifactId` - unique base name of the artifact
+- `version`
+- base package name
+
+The last step is to confirm the entered values and Maven takes care of the rest and creates a project based on your input.
 
 You can also run the plugin in non-interactive (batch) mode and supply all the necessary information as options:
 ```bash
 mvn -B archetype:generate -DgroupId=cz.muni.fi.pa165 -DartifactId=mvn-demo -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.4
 ```
+
+**Note**: You can also create a new Maven project using IntelliJ IDEA in _File -> New -> Project_. Select Maven on the left side, choose an archetype (or click Next for default) and fill in the groupId, artifactId and version.
 
 The created project should have a directory structure following the Maven convention:
 ```
@@ -165,8 +174,30 @@ A POM requires that its groupId, artifactId, and version be configured. These th
 ## Dependency management
 Dependency management is a core feature of Maven. You can define your project's dependencies in `<dependencies>` element in the POM file and Maven will automatically download and manage these dependencies for you. When a Maven project is built, Maven first evaluates its direct dependencies and downloads them from the local or remote repository. Maven then evaluates the dependencies of those dependencies and downloads any necessary components, and so on. This process continues until all transitive dependencies have been resolved and the entire dependency tree has been constructed.
 
+An example of a dependency:
+```xml
+...
+    <dependencies>
+      <dependency>
+        <groupId>group-a</groupId>
+        <artifactId>artifact-a</artifactId>
+        <version>1.0</version>
+      </dependency>
+    </dependencies>
+...
+```
+
+Sometimes you may need to define a concrete version of a library without actually including it in the build for that project. This is done by declaring the dependency in `<dependencyManagement>` element in your `pom.xml`. 
+This can be very useful, particularly when working with multi-module projects. Centralizing the management of dependencies in this way can greatly simplify the task of maintaining consistency and control across a project and its sub-modules.
+
+Another scenario where the `<dependencyManagement>` element comes in handy is when multiple libraries have transitive dependencies on different versions of the same library. While Maven has a method for determining which version should be included in the build, you have the option to specify your desired version by including the library in the `<dependencyManagement>` section. Essentially, whenever Maven encounters a dependency while downloading it - either directly or transitively - it will first check the `<dependencyManagement>` element in your project's POM (or any inherited from a parent POM). If the dependency is defined there, Maven will use the specified version.
+
 ## Plugins
 Maven plugins are components that extend the capabilities of Maven by adding additional goals and functionalities. Plugins are written in Java and can be created and distributed by anyone. Maven provides a large repository of plugins that are available for use, and developers can also create and use their own custom plugins.
+
+Maven plugins are executed during specific phases of the Maven build lifecycle, and they can be configured using parameters defined in the POM file. You can also use the `<pluginManagement>` section in the same way as the `<dependencyManagement`. In fact, if you take a look at the sample project generated earlier, the POM includes a list of default plugins and their version inside the `<pluginManagement>`.
+
+
 
 ## Build lifecycle
 Maven is based around the central concept of a **build lifecycle**. A **build lifecycle** is a well-defined sequence of **build phases** that define the steps involved in building the project. Each phase represents a stage in the build process and is executed in a specific order. There are three built-in lifecycles: 
