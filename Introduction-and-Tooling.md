@@ -21,7 +21,9 @@ Here are some recommended settings, keyboard shortcuts and other tips to help im
  
 ## Settings
 You can open your settings with `Ctrl+Alt+S` or through _File → Settings_.
+
 **Note:** These settings are just a personal preference.
+
 - Editor → Code Style → Java
   - Class count to use import with “*”: 5
   - Names count to use static import with “*”: 3
@@ -29,7 +31,7 @@ You can open your settings with `Ctrl+Alt+S` or through _File → Settings_.
   - Automatically download: ☑️ Sources ☑️ Documentation ☑️ Annotations
 
 ## Keyboard Shortcuts
-Here are some important keyboard shortcuts (Windows), which can come in handy.
+Here are some important keyboard shortcuts (Windows), which can come in handy. You can find a complete list of keyboard shortcuts [here](https://www.jetbrains.com/help/idea/mastering-keyboard-shortcuts.html)
 <html>
 <body>
 <!--StartFragment-->
@@ -89,7 +91,7 @@ if (var == null) {
 ```
 </details>
 
-You can also configure some of your own live templates in _Settings -> Editor -> Live Templates_
+You can also configure your own live templates in _Settings -> Editor -> Live Templates_
 
 ## Tips
 ### Scratch Files
@@ -100,7 +102,7 @@ You can open a new Scratch File with `Ctrl+Shift+Alt+Insert` (or by Double `Shif
 In this course, we will be working with Java 17, the latest LTS version. You can either download an OpenJDK yourself, or you can use IntelliJ IDEA to download it for you (we recommend the latter). To download the OpenJDK using IntelliJ IDEA, you have to open a project (any, or create a new one), go to _File -> Project Structure_ and here you can choose the SDK, which will be used for your current project. If you don't see Java 17, you can _Add SDK -> Download JDK_, select `Version: 17` and choose a vendor (e.g. Eclipse Temurin (AdoptOpenJDK HotSpot)).
 
 # Build tool
-Build tools are software tools that automate the process of building and deploying applications. Their main goal is to free developers from repetitive tasks and allow them to focus on writing and testing code.
+Build tools are software tools that automate the process of **building and deploying applications**. Their main goal is to free developers from repetitive tasks and allow them to focus on writing and testing code.
 
 The most commonly used build tools for Java are Maven, Gradle and Ant. In this course, we will be using [Apache Maven](https://maven.apache.org/).
 
@@ -110,7 +112,7 @@ Maven is an open-source build tool for Java-based projects. We will be using Mav
 **Note**: If you are working on a school PC, Maven should be already installed. You can verify that Maven is installed correctly by running the command `mvn --version`. Be aware that the terminal in IntelliJ IDEA can use a different Maven version than the one you have installed on your computer.
 
 ## Archetypes
-An Archetype is a template or a blueprint for creating a Maven project structure. It helps to standardize the structure of a Maven project and provides a starting point for developers to build their projects on.
+An Archetype is a **template** or a **blueprint** for creating a Maven project structure. It helps to standardize the structure of a Maven project and provides a starting point for developers to build their projects on.
 
 ### Creating a Maven project
 At the same time, Maven has a built in plugin called `archetype` (more later about plugins), which can be used for generating a new project based on an archetype (a.k.a blueprint). You can call maven plugins in this format: `mvn [plugin:goal]`. Here's the call for the `archetype` plugin with the `generate` goal:
@@ -118,7 +120,7 @@ At the same time, Maven has a built in plugin called `archetype` (more later abo
 mvn archetype:generate
 ```
 
-This will start downloading existing archetypes from Maven's central repository. Then it shows a list of archetypes and prompts you to choose one (by it's number) from the internal catalog (default value should be for the archetype `org.apache.maven.archetypes:maven-archetype-quickstart` - an archetype which contains a sample Maven project) and the version of the archetype (defaults for latest). 
+This will start an **interactive program** for creating a new Maven project based on an archetype. First, it starts downloading existing archetypes from Maven's central repository. Then it shows a list of archetypes and prompts you to choose one (by it's number) from the internal catalog (default value should be for the archetype `org.apache.maven.archetypes:maven-archetype-quickstart` - an archetype which contains a sample Maven project) and the version of the archetype (defaults for latest). 
 After selecting an archetype, it then asks you to enter values for:
 - `groupId` - unique identifier of the organization or group, usually the reverse domain name (e.g. cz.muni.fi.pa165)
 - `artifactId` - unique base name of the artifact
@@ -127,7 +129,7 @@ After selecting an archetype, it then asks you to enter values for:
 
 The last step is to confirm the entered values and Maven takes care of the rest and creates a project based on your input.
 
-You can also run the plugin in non-interactive (batch) mode and supply all the necessary information as options:
+You can also run the plugin in **non-interactive** (batch) mode and supply all the necessary information as options:
 ```bash
 mvn -B archetype:generate -DgroupId=cz.muni.fi.pa165 -DartifactId=mvn-demo -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.4
 ```
@@ -156,7 +158,7 @@ mvn-demo
 ```
 
 ## POM
-The POM (Project Object Model) is the basic unit of work in Maven and is defined by the `pom.xml` file. It contains information about a Maven project, including its dependencies, build configurations and plugins.
+The **POM** (Project Object Model) is the basic unit of work in Maven and is defined by the `pom.xml` file. It contains information about a Maven project, including its groupId, artifactId, version, dependencies, build configurations and plugins.
 
 Here is an example of a minimal POM:
 ```xml
@@ -187,17 +189,43 @@ An example of a dependency:
 ...
 ```
 
-Sometimes you may need to define a concrete version of a library without actually including it in the build for that project. This is done by declaring the dependency in `<dependencyManagement>` element in your `pom.xml`. 
-This can be very useful, particularly when working with multi-module projects. Centralizing the management of dependencies in this way can greatly simplify the task of maintaining consistency and control across a project and its sub-modules.
+Sometimes you may need to define a concrete version of a library without actually including it in the build for that project. This is done by declaring the dependency in `<dependencyManagement>` element in your POM. This can be very useful, particularly when working with **multi-module projects**. Centralizing the management of dependencies in this way can greatly simplify the task of maintaining consistency and control across a project and its sub-modules.
 
-Another scenario where the `<dependencyManagement>` element comes in handy is when multiple libraries have transitive dependencies on different versions of the same library. While Maven has a method for determining which version should be included in the build, you have the option to specify your desired version by including the library in the `<dependencyManagement>` section. Essentially, whenever Maven encounters a dependency while downloading it - either directly or transitively - it will first check the `<dependencyManagement>` element in your project's POM (or any inherited from a parent POM). If the dependency is defined there, Maven will use the specified version.
+Another scenario where the `<dependencyManagement>` element comes in handy is when multiple libraries have **transitive dependencies** on different versions of the same library. While Maven has a method for determining which version should be included in the build, you have the option to specify your desired version by including the library in the `<dependencyManagement>` section. Essentially, whenever Maven encounters a dependency while downloading it - either directly or transitively - it will first check the `<dependencyManagement>` element in your project's POM (or any inherited from a parent POM). If the dependency is defined there, Maven will use the specified version.
 
 ## Plugins
-Maven plugins are components that extend the capabilities of Maven by adding additional goals and functionalities. Plugins are written in Java and can be created and distributed by anyone. Maven provides a large repository of plugins that are available for use, and developers can also create and use their own custom plugins.
+Maven plugins are components that extend the capabilities of Maven by adding additional goals and functionalities. Plugins are written in Java and can be created and distributed by anyone. Maven provides a large repository of plugins that are available for use, and you can also create and use your own custom plugins. You can find a complete list of Maven's core plugins in the [documentation](https://maven.apache.org/plugins/index.html).
 
-Maven plugins are executed during specific phases of the Maven build lifecycle, and they can be configured using parameters defined in the POM file. You can also use the `<pluginManagement>` section in the same way as the `<dependencyManagement`. In fact, if you take a look at the sample project generated earlier, the POM includes a list of default plugins and their version inside the `<pluginManagement>`.
+Maven plugins are executed during specific **phases of the Maven build lifecycle** (more about Build lifecycles in the next section), and they can be configured using parameters defined in the POM file. You can also use the `<pluginManagement>` section in the same way as the `<dependencyManagement>`. In fact, if you take a look at the sample project generated earlier, the POM includes a list of default plugins and their version inside the `<pluginManagement>`.
 
+### Example
+For example, to configure `exec-maven-plugin`, you can add this to your `<plugins>` section in your POM:
 
+```xml
+...
+  <plugins>
+    <plugin>
+      <groupId>org.codehaus.mojo</groupId>
+      <artifactId>exec-maven-plugin</artifactId>
+      <version>3.1.0</version>
+      <executions>
+        <execution>
+          <id>run-main-class</id>
+          <phase>compile</phase>
+          <goals>
+            <goal>java</goal>
+          </goals>
+          <configuration>
+            <mainClass>cz.muni.fi.pa165.App</mainClass>
+          </configuration>
+        </execution>
+      </executions>
+    </plugin>
+  </plugins>
+...
+```
+
+In this example, we are configuring the **Exec Maven Plugin** to run the Main class in the `compile` build phase. The plugin is defined with its group ID, artifact ID and the version number, which allow Maven to identify the plugin in the repository. The `<executions>` section is used to specify the plugin's execution configuration. In this case, we're defining a single execution with an `id`, a `phase`, and a `goal` to be executed (this plugin has two goals - `java`, which is used to execute a java Main class, and `exec`, which can be used to run custom scripts or programs as part of your build process). The `<configuration>` section is used to specify the plugin's configuration options, such as the main class to be run (`cz.muni.fi.pa165.App` in this case).
 
 ## Build lifecycle
 Maven is based around the central concept of a **build lifecycle**. A **build lifecycle** is a well-defined sequence of **build phases** that define the steps involved in building the project. Each phase represents a stage in the build process and is executed in a specific order. There are three built-in lifecycles: 
@@ -215,15 +243,15 @@ Each of these build lifecycles is defined by a different list of build phases. F
 7. `deploy`: Copies the final package to the remote repository for sharing with other developers and projects.
 
 ### What are build phases made of ?
-Each phase in the lifecycle can execute one or more Maven **plugin goals**, which perform specific tasks related to that phase. You can use command line calls to call Maven phases and/or plugin goals. When executing a phase, Maven will execute each lifecycle phase in order up to the specified phase. In other words, you only need to call the last build phase that you want to execute and Maven will automatically execute all the previous phases.
+Each phase in the lifecycle can execute one or more Maven **plugin goals**, which perform specific tasks related to that phase. You can use command line calls to call Maven phases and/or plugin goals. When executing a phase, Maven will execute each lifecycle phase in order **up to the specified phase**. In other words, you only need to call the last build phase that you want to execute and Maven will automatically execute all the previous phases.
 
 Build phases are then made up of **plugin goals**. Plugin goals can be bound to multiple build phases, in which case they will be called in all of those phases. Furthermore, a build phase can also have zero or more goals bound to it. If a build phase has no goals bound to it, that build phase will not execute.
 
-### So how can you build your project without assigning any plugin goals to the build lifecycle phases?
+### So how can Maven build the project with Minimal POM?
 
 There are two ways, how to assign tasks to build phases. The first, and most common way, is to set the packaging for your project via the equally named POM element `<packaging>`. Some of the valid packaging values are `jar`, `war`, `ear` and `pom`. If no packaging value has been specified, it will default to `jar`. Each packaging contains a list of goals to bind to a particular phase. So even though you don't specify any goals explicitly, just by using the default packaging, a set of plugin goals are automatically assigned to some of the build phases.
 
-The second way to add goals to phases is to configure some plugins in your `pom.xml`. 
+The second way to add goals to phases is to configure some plugins in your `pom.xml`. This was demonstrated in the Plugins section.
 
 ***
 Sources:
