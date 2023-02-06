@@ -8,7 +8,7 @@ In summary, Java SE is a subset of Java EE and provides a basic platform for dev
 This course is not primarily about Java EE, but about enterprise application design and development in general. 
 
 # IDE
-There are many IDEs available for Java programming, each with its own set of features and tools. You can use any IDE you want, but we strongly recommend using **IntelliJ IDEA**. As students, you have access to the **Ultimate Edition** (for educational purposes only) for one year. All you have to do is create a JetBrains account (if you don't already have one) with your university email and [apply for the Educational License](https://www.jetbrains.com/community/education/#students). Or you can [download the Community Edition](https://www.jetbrains.com/idea/download) for free, which has some limitations. 
+There are many IDEs available for Java programming, each with its own set of features and tools. In this course, we will be using **IntelliJ IDEA**. As students, you have access to the **Ultimate Edition** (for educational purposes only) for one year. All you have to do is create a JetBrains account (if you don't already have one) with your university email and [apply for the Educational License](https://www.jetbrains.com/community/education/#students). Or you can [download the Community Edition](https://www.jetbrains.com/idea/download) for free, which has some limitations. 
 
 **Important:** This IDE is installed on all computers in B130 and is accessible through modules. Use the following commands to add and run the IDE:
 ```shell
@@ -17,7 +17,7 @@ There are many IDEs available for Java programming, each with its own set of fea
 ```
 
 ## IntelliJ IDEA
-As it was already mentioned, we highly recommend using IntelliJ IDEA in this course. Here are some recommended settings, keyboard shortcuts and other tips to help improve your productivity. 
+Here are some recommended settings, keyboard shortcuts and other tips to help improve your productivity. 
  
 ## Settings
 You can open your settings with `Ctrl+Alt+S` or through _File → Settings_.
