@@ -253,6 +253,8 @@ There are two ways, how to assign tasks to build phases. The first, and most com
 
 The second way to add goals to phases is to configure some plugins in your `pom.xml`. This was demonstrated in the Plugins section.
 
+You can find out more about how Maven works in the [official documentation](https://maven.apache.org/).
+
 ***
 Sources:
 https://maven.apache.org/
